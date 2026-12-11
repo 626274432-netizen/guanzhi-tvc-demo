@@ -1,0 +1,38 @@
+{
+  "name": "guanzhi-tvc",
+  "version": "0.5.0",
+  "private": true,
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "npm run dev --workspace apps/web",
+    "dev:worker": "tsx --env-file=.env.local apps/worker/src/main.ts",
+    "db:setup": "tsx --env-file=.env.local scripts/setup-db.ts",
+    "build": "npm run build --workspace apps/web",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test.mjs",
+    "demo": "node scripts/demo.mjs",
+    "build:pages": "node public-demo/build.mjs"
+  },
+  "dependencies": {
+    "nodemailer": "^10.0.13",
+    "pg": "^8.16.3",
+    "pg-boss": "12.30.0",
+    "sharp": "^0.35.4",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.15.6",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.9.6",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  },
+  "type": "module"
+}

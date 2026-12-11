@@ -1,0 +1,10 @@
+ALTER TABLE generation_tasks DROP CONSTRAINT generation_tasks_provider_check;
+ALTER TABLE generation_tasks ADD CONSTRAINT generation_tasks_provider_check CHECK(provider IN ('mock','minimax-official'));
+ALTER TABLE quotes ADD COLUMN provider text NOT NULL DEFAULT 'mock';
+ALTER TABLE generation_tasks ADD COLUMN official_usage jsonb;
+ALTER TABLE generation_tasks ADD COLUMN provider_output_url text;
+ALTER TABLE generation_tasks ADD COLUMN estimated_cost_fen integer;
+ALTER TABLE generation_tasks ADD COLUMN cost_basis text;
+ALTER TABLE generation_tasks ADD COLUMN save_attempts integer NOT NULL DEFAULT 0;
+ALTER TABLE generation_tasks ADD COLUMN query_attempts integer NOT NULL DEFAULT 0;
+ALTER TABLE generation_tasks ADD COLUMN last_error_code text;

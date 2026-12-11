@@ -1,0 +1,283 @@
+/* Entry-only layout: keep the creative workspace and membership dialog independent. */
+.auth-entry {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.auth-entry .login-art {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100svh;
+  min-height: 760px;
+  padding: 32px clamp(28px, 4vw, 70px) 24px;
+  justify-content: flex-start;
+}
+.auth-entry .login-art .brand-signature {
+  width: 186px;
+}
+.auth-entry .login-story {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px 0 24px;
+}
+.auth-entry .login-art .eyebrow {
+  font-size: 9px;
+  margin-bottom: 16px;
+}
+.auth-entry .login-art h1 {
+  font-size: clamp(38px, 4.2vw, 62px);
+  line-height: 1.2;
+}
+.auth-entry .login-art p {
+  font-size: 14px;
+  margin: 16px 0 0;
+  line-height: 1.85;
+}
+.auth-capabilities {
+  display: grid;
+  gap: 17px;
+  margin-top: 28px;
+  max-width: 390px;
+}
+.auth-capabilities > div {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.auth-capabilities svg {
+  flex-shrink: 0;
+  color: #168ce0;
+  margin-top: 2px;
+}
+.auth-capabilities strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #204e70;
+}
+.auth-capabilities span {
+  display: block;
+  font-size: 12px;
+  color: #66859e;
+  line-height: 1.7;
+  margin-top: 3px;
+}
+.auth-entry .login-story .creative-stage {
+  position: absolute;
+  right: -20px;
+  bottom: 14px;
+  width: 150px;
+  opacity: 0.95;
+}
+.auth-entry .login-story .stage-viewfinder .cloud-mascot {
+  width: 100px;
+}
+.auth-entry .login-story .stage-note {
+  font-size: 8px;
+}
+.auth-entry .login-foot {
+  margin-top: auto;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+.auth-entry .login-panel {
+  position: relative;
+  flex-direction: column;
+  padding: 28px clamp(28px, 4vw, 72px) 32px;
+  min-width: 0;
+}
+.auth-toolbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.auth-toolbar .login-service-note {
+  margin: 0;
+  font-size: 12px;
+  color: #7292ac;
+  white-space: nowrap;
+}
+.auth-toolbar .offers-trigger {
+  padding: 9px 12px;
+  font-size: 12px;
+  border-radius: 10px;
+  gap: 6px;
+  white-space: nowrap;
+}
+.auth-entry form {
+  width: min(440px, 100%);
+  margin: auto 0;
+}
+.auth-entry .login-form-kicker {
+  font-size: 9px;
+  margin-bottom: 9px;
+}
+.auth-entry h2 {
+  font-size: 28px;
+  margin: 0 0 17px;
+}
+.auth-entry .email-tabs {
+  margin: 0 0 14px;
+  padding: 4px;
+}
+.auth-entry .email-tabs button {
+  padding: 9px;
+}
+.auth-entry form > .muted {
+  font-size: 12px;
+  line-height: 1.75;
+  margin: 0 0 16px;
+}
+.auth-entry form > label:not(.check),
+.auth-passwords label {
+  display: block;
+  font-size: 13px;
+  margin: 14px 0 6px;
+}
+.auth-entry input:not([type="checkbox"]) {
+  padding: 10px 12px;
+  min-height: 44px;
+  font-size: 14px;
+  border-radius: 9px;
+}
+.auth-entry .auth-field-hint {
+  font-size: 11px;
+  line-height: 1.65;
+  color: #8095a6;
+  margin: 5px 0 0;
+}
+.auth-passwords {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.auth-passwords > div {
+  min-width: 0;
+}
+.auth-passwords-single {
+  grid-template-columns: 1fr;
+}
+.auth-entry form > .check {
+  margin: 16px 0 0;
+  font-size: 11px;
+  line-height: 1.75;
+  align-items: flex-start;
+}
+.auth-entry .check input {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.auth-entry form > .primary {
+  min-height: 45px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+.auth-entry .login-text-action {
+  font-size: 12px;
+}
+.auth-entry form > .primary + p {
+  margin: 10px 0 0;
+}
+.auth-entry form > .fine {
+  font-size: 11px;
+  margin: 16px 0 0;
+  padding-top: 12px;
+}
+@media (max-width: 1250px) {
+  .auth-entry .login-story .creative-stage {
+    position: static;
+    margin: 22px 0 0 auto;
+    width: 125px;
+  }
+  .auth-entry .login-art {
+    min-height: 860px;
+  }
+  .auth-entry .login-story .stage-viewfinder .cloud-mascot {
+    width: 80px;
+  }
+}
+@media (max-width: 800px) {
+  .auth-entry {
+    display: block;
+  }
+  .auth-entry .login-art {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    padding: 24px;
+  }
+  .auth-entry .login-art .brand-signature {
+    width: 145px;
+  }
+  .auth-entry .login-art .login-story {
+    display: block;
+    padding: 24px 0 0;
+  }
+  .auth-entry .login-art h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
+  .auth-entry .login-art h1 br {
+    display: none;
+  }
+  .auth-entry .login-art p {
+    font-size: 12px;
+    margin-top: 12px;
+  }
+  .auth-entry .login-art .eyebrow {
+    font-size: 8px;
+    margin-bottom: 10px;
+  }
+  .auth-capabilities {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 20px;
+    max-width: none;
+  }
+  .auth-capabilities > div {
+    gap: 5px;
+    align-items: center;
+  }
+  .auth-capabilities svg {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+  }
+  .auth-capabilities strong {
+    font-size: 11px;
+  }
+  .auth-capabilities span,
+  .auth-entry .login-story .creative-stage,
+  .auth-entry .login-foot {
+    display: none;
+  }
+  .auth-entry .login-panel {
+    padding: 22px 24px 32px;
+  }
+  .auth-toolbar {
+    max-width: 440px;
+    margin-bottom: 24px;
+    gap: 8px;
+  }
+  .auth-toolbar .offers-trigger {
+    font-size: 11px;
+    padding: 8px;
+  }
+  .auth-toolbar .login-service-note {
+    font-size: 11px;
+  }
+  .auth-entry h2 {
+    font-size: 25px;
+  }
+  .auth-entry input:not([type="checkbox"]) {
+    font-size: 16px;
+  }
+  .auth-passwords {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
